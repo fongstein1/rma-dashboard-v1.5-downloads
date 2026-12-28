@@ -28,3 +28,35 @@ make('threshold-blank',lambda w:change(w,'Reasonability Thresholds','sd_multipli
 make('mapping-ref',lambda w:change(w,'Mapping Register','target_record_id','BOGUS'))
 (f/'corrupt.xlsx').write_bytes(b'PK\x03\x04foobar')
 (f/'wrong-format.xlsx').write_text('not a spreadsheet')
+
+make('deleted-table',lambda w: w['Commentary'].tables.clear())
+make('renamed-table',lambda w:setattr(w['Commentary'].tables['tblCommentary'],'displayName','OtherTable'))
+make('external-link',lambda w:setattr(w['Commentary']['AD2'],'hyperlink','https://example.invalid/external'))
+def change_record(w,s,record_id,k,value):
+ ws=w[s];hs=[c.value for c in ws[1]];idx=hs.index('record_id')
+ for r in range(2,ws.max_row+1):
+  if ws.cell(r,idx+1).value==record_id:
+   ws.cell(r,hs.index(k)+1).value=value;return
+ raise ValueError(record_id)
+def revised_amount(w):
+ for s,r,n in [('Reserve Movements','NEW7',1120000),('Reserve Movements','DEATH7',-300000),('Validation','REVIEW-2026-Q4-CHECK_NEW',1120000),('Validation','REVIEW-2026-Q4-CHECK_DEATH',-300000)]:
+  change_record(w,s,r,'amount_cents',n)
+  change_record(w,s,r,'source_reported_amount',f'{n/100:.2f}')
+ change_record(w,'Commentary','COMMENT7','source_commentary_verbatim','Fictional reallocation between additions and deaths; total unchanged.')
+ change_record(w,'Commentary','COMMENT7','commentary_text','Fictional reallocation between additions and deaths; total unchanged.')
+make('reconciled-edit',revised_amount)
+def large(w):
+ for name in ['Reserve Movements','Validation']:
+  ws=w[name];hs=[c.value for c in ws[1]]
+  for r in range(2,ws.max_row+1):
+   for field in ['opening_cents','closing_cents','amount_cents','source_reported_total_cents','expected_movement_cents']:
+    c=ws.cell(r,hs.index(field)+1)
+    if c.value is not None and c.value!='':c.value=str(int(c.value)*100000000)
+   c=ws.cell(r,hs.index('source_reported_amount')+1)
+   if c.value is not None and c.value!='':
+    from decimal import Decimal
+    c.value=format(Decimal(str(c.value))*100000000,'f')
+make('exact-large-text',large)
+make('numeric-id',lambda w:change(w,'Reserve Movements','record_id',1000))
+make('numeric-original-amount',lambda w:change(w,'Reserve Movements','source_reported_amount',1000,row=3))
+make('sixteen-digit-cell',lambda w:change(w,'Reserve Movements','opening_cents',1234567890123456))

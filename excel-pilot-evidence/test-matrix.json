@@ -25,6 +25,30 @@
   },
   {
     "browser": "chrome",
+    "name": "reject deleted-table",
+    "pass": true,
+    "actual": "Excel import rejected: Exactly one named table required in Commentary Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject renamed-table",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid named table tblCommentary Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject external-link",
+    "pass": true,
+    "actual": "Excel import rejected: External relationship forbidden Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject stale-formula-cache",
+    "pass": true,
+    "actual": "Excel import rejected: Formula or Excel error forbidden: Reserve Movements!P2 Previous data retained."
+  },
+  {
+    "browser": "chrome",
     "name": "reject missing-tab",
     "pass": true,
     "actual": "Excel import rejected: Missing, renamed or unexpected tabs; expected Reserve Movements, Commentary, Validation, Source Register, Product Mapping, Reasonability Thresholds, Mapping Register, Metadata, Data Dictionary Previous data retained."
@@ -115,6 +139,54 @@
   },
   {
     "browser": "chrome",
+    "name": "reject numeric-id",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid number Reserve Movements row 2 record_id Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject numeric-original-amount",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid number Reserve Movements row 3 source_reported_amount Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject sixteen-digit-cell",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid number Reserve Movements row 2 opening_cents Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "direct driver draft uses NEW amount not net total",
+    "pass": true,
+    "actual": "DRAFT FOR ACTUARIAL REVIEW — 2026-Q4 NEW: 11,100.00 USD. Prior eligible mean: 9,800.00. No current cause established; verify source and investigate material changes."
+  },
+  {
+    "browser": "chrome",
+    "name": "reconciled edited amount and commentary roundtrip",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
+    "name": "negative edited driver exact",
+    "pass": true,
+    "actual": "DRAFT FOR ACTUARIAL REVIEW — 2026-Q4 DEATH: -3,000.00 USD. Prior eligible mean: -2,466.67. No current cause established; verify source and investigate material changes."
+  },
+  {
+    "browser": "chrome",
+    "name": "zero basis remains zero not missing",
+    "pass": true,
+    "actual": "DRAFT FOR ACTUARIAL REVIEW — 2026-Q4 BASIS: 0.00 USD. Prior eligible mean: 0.00. No current cause established; verify source and investigate material changes."
+  },
+  {
+    "browser": "chrome",
+    "name": "large integer cents text imports without precision loss",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
     "name": "edited workbook threshold applies",
     "pass": true,
     "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
@@ -139,6 +211,12 @@
   },
   {
     "browser": "chrome",
+    "name": "realistic 12-context 1644-row 1548-mapping stress workbook",
+    "pass": true,
+    "actual": "Excel imported 1644 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
     "name": "no page errors",
     "pass": true,
     "actual": ""
@@ -153,6 +231,6 @@
     "browser": "msedge",
     "name": "browser launch",
     "pass": null,
-    "actual": "BLOCKED: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{44ae2467-6af8-4b27-860f-e0599e01d8bb}\\Temp\\playwright_chromiumdev_profile-JldsCm --remote-debugging-pipe --no-startup-window\n<launched> pid=11780\n[pid=11780][err] [1228/145937.288:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\nCall log:\n\u001b[2m  - <launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{44ae2467-6af8-4b27-860f-e0599e01d8bb}\\Temp\\playwright_chromiumdev_profile-JldsCm --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=11780\u001b[22m\n\u001b[2m  - [pid=11780][err] [1228/145937.288:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\u001b[22m\n\u001b[2m  - [pid=11780] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=11780] <kill>\u001b[22m\n\u001b[2m  - [pid=11780] <will force kill>\u001b[22m\n\u001b[2m  - [pid=11780] taskkill stderr: ERROR: The user name or password is incorrect.\u001b[22m\n\u001b[2m  - [pid=11780] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=11780] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=11780] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=11780] <gracefully close end>\u001b[22m\n"
+    "actual": "BLOCKED: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{6e122edf-8d14-404c-8cfa-b3b30e58a362}\\Temp\\playwright_chromiumdev_profile-ekFivW --remote-debugging-pipe --no-startup-window\n<launched> pid=16700\n[pid=16700][err] [1228/150336.878:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\nCall log:\n\u001b[2m  - <launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{6e122edf-8d14-404c-8cfa-b3b30e58a362}\\Temp\\playwright_chromiumdev_profile-ekFivW --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=16700\u001b[22m\n\u001b[2m  - [pid=16700][err] [1228/150336.878:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\u001b[22m\n\u001b[2m  - [pid=16700] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=16700] <kill>\u001b[22m\n\u001b[2m  - [pid=16700] <will force kill>\u001b[22m\n\u001b[2m  - [pid=16700] taskkill stderr: ERROR: The user name or password is incorrect.\u001b[22m\n\u001b[2m  - [pid=16700] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=16700] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=16700] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=16700] <gracefully close end>\u001b[22m\n"
   }
 ]
