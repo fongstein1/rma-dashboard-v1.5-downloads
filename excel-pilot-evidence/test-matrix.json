@@ -1,0 +1,158 @@
+[
+  {
+    "browser": "chrome",
+    "name": "CSV baseline accepted",
+    "pass": true,
+    "actual": "Imported 137 records locally; 0 validation notice(s). 0 changed review decision(s) held for re-review. Export the session to save the CSV and audit state."
+  },
+  {
+    "browser": "chrome",
+    "name": "XLSX all 137 canonical rows byte-equivalent",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
+    "name": "mapping all 129 slots",
+    "pass": true,
+    "actual": "PASS (declared mapping consistency only): 129 mappings for 129 required source-to-target slots. This checks declarations, not a reviewer’s authority."
+  },
+  {
+    "browser": "chrome",
+    "name": "all quarter/driver visible outputs match CSV",
+    "pass": true,
+    "actual": "48 selected combinations"
+  },
+  {
+    "browser": "chrome",
+    "name": "reject missing-tab",
+    "pass": true,
+    "actual": "Excel import rejected: Missing, renamed or unexpected tabs; expected Reserve Movements, Commentary, Validation, Source Register, Product Mapping, Reasonability Thresholds, Mapping Register, Metadata, Data Dictionary Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject renamed-tab",
+    "pass": true,
+    "actual": "Excel import rejected: Missing, renamed or unexpected tabs; expected Reserve Movements, Commentary, Validation, Source Register, Product Mapping, Reasonability Thresholds, Mapping Register, Metadata, Data Dictionary Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject renamed-column",
+    "pass": true,
+    "actual": "Excel import rejected: Missing, renamed, duplicate or reordered header canonical_order in Commentary Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject duplicate-order",
+    "pass": true,
+    "actual": "Excel import rejected: Duplicate or missing canonical_order Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject invalid-date",
+    "pass": true,
+    "actual": "Excel import rejected: DATE_INVALID: Quarter and end date do not match Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject invalid-number",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid number Reserve Movements row 2 opening_cents Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject missing-key",
+    "pass": true,
+    "actual": "Excel import rejected: ID_DUPLICATE: Record ID is empty or duplicated Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject broken-product-ref",
+    "pass": true,
+    "actual": "Excel import rejected: Broken product mapping reference Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject bad-schema",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid metadata/schema version Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject formula",
+    "pass": true,
+    "actual": "Excel import rejected: Formula or Excel error forbidden: Reserve Movements!P2 Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject formula-string",
+    "pass": true,
+    "actual": "Excel import rejected: Formula or Excel error forbidden: Commentary!AD2 Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject mapping-ref",
+    "pass": true,
+    "actual": "Excel import rejected: Mapping register PENDING: Unmatched or duplicate target mapping: [\"BOGUS\",\"opening_cents\"]; Missing target mapping: [\"BAL0\",\"opening_cents\"] Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject threshold-blank",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid reasonability threshold or scope Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject corrupt",
+    "pass": true,
+    "actual": "Excel import rejected: Invalid ZIP directory Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "reject wrong-format",
+    "pass": true,
+    "actual": "Excel import rejected: Not an XLSX ZIP workbook Previous data retained."
+  },
+  {
+    "browser": "chrome",
+    "name": "edited workbook threshold applies",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
+    "name": "audit session restores threshold and all records",
+    "pass": true,
+    "actual": "Imported 137 records locally; 0 validation notice(s). 0 changed review decision(s) held for re-review. Export the session to save the CSV and audit state."
+  },
+  {
+    "browser": "chrome",
+    "name": "repeated import/recovery",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
+    "name": "untrusted commentary displays as literal text, no execution or network",
+    "pass": true,
+    "actual": "Excel imported 137 canonical records and local mapping register. Source-byte verification remains pending."
+  },
+  {
+    "browser": "chrome",
+    "name": "no page errors",
+    "pass": true,
+    "actual": ""
+  },
+  {
+    "browser": "chrome",
+    "name": "no HTTP(S) requests",
+    "pass": true,
+    "actual": ""
+  },
+  {
+    "browser": "msedge",
+    "name": "browser launch",
+    "pass": null,
+    "actual": "BLOCKED: browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{44ae2467-6af8-4b27-860f-e0599e01d8bb}\\Temp\\playwright_chromiumdev_profile-JldsCm --remote-debugging-pipe --no-startup-window\n<launched> pid=11780\n[pid=11780][err] [1228/145937.288:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\nCall log:\n\u001b[2m  - <launching> C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\David\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{44ae2467-6af8-4b27-860f-e0599e01d8bb}\\Temp\\playwright_chromiumdev_profile-JldsCm --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=11780\u001b[22m\n\u001b[2m  - [pid=11780][err] [1228/145937.288:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)\u001b[22m\n\u001b[2m  - [pid=11780] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=11780] <kill>\u001b[22m\n\u001b[2m  - [pid=11780] <will force kill>\u001b[22m\n\u001b[2m  - [pid=11780] taskkill stderr: ERROR: The user name or password is incorrect.\u001b[22m\n\u001b[2m  - [pid=11780] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=11780] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=11780] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=11780] <gracefully close end>\u001b[22m\n"
+  }
+]
